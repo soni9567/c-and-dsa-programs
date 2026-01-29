@@ -1,0 +1,46 @@
+#include <iostream>
+using namespace  std;
+class node 
+{
+    public:
+    int data;
+    node* previous;
+    node* next;
+
+    node(int val)
+    {
+        data=val;
+        previous=nullptr;
+        next=nullptr;
+    }
+};
+void insertlist(node *&head,int data)
+{
+    node* temp= new node(data);
+    temp->next=head;
+    head=temp;
+    temp->next->previous=head;
+}
+void printlist(node *&head)
+{
+    node* temp=head;
+    while(temp != nullptr)
+    {   
+        cout<<" <- "<<temp->data<<" -> ";
+        temp=temp->next;
+    }
+    cout<<" null";
+}
+int main()
+{
+    node* head = new node(50);
+
+    insertlist(head,40);
+    insertlist(head,30);
+    insertlist(head,20);
+    insertlist(head,10);
+   
+    printlist(head);
+
+    return 0;
+}
